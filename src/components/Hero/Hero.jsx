@@ -1,77 +1,26 @@
 import "./Hero.css";
-import { motion } from "framer-motion";
-import botanicalWallpaper from "../../assets/botanical-wallpaper.webp";
-
 
 function Hero() {
     return (
-        <section className="hero" id="about">
-
-            <div className="hero-text">
-
-                <motion.p
-                    className="intro"
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: .6 }}
-                >
-                    SOFTWARE · DATA · CURIOSITY
-                </motion.p>
-
-                <motion.h1
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: .8 }}
-                >
-                    Andrea Churchwell
-                </motion.h1>
-
-                <motion.h2
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: .4 }}
-                >
-                    Thoughtful software. A human perspective.
-                </motion.h2>
-
-                <motion.p
-                    className="description"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: .8 }}
-                >
-                    I’m Andrea — a builder with a background in healthcare and a love
-                    for software, data, and AI. I create tools that help people
-                    learn, explore, and make sense of what matters.
-                </motion.p>
-
-                <p className="hero-skills">React <span>·</span> Python <span>·</span> Data analysis <span>·</span> AI applications</p>
-
-                <div className="buttons">
-
-                    <a href="#projects" className="hero-button romantic-link label-button is-pink">
-                        Explore my work ↗
-                    </a>
-
-                    <a href="#contact" className="hero-button outline romantic-link label-button is-sage">
-                        Contact Me
-                    </a>
-
+        <section className="hero" id="about" aria-labelledby="hero-title">
+            <div className="hero-copy">
+                <h1 id="hero-title">Andrea Churchwell</h1>
+                <p className="hero-intro">I love using AI to build—and if sports are involved, even better.</p>
+                <p className="hero-description">
+                    I spent 15 years in dental care before getting my start in tech through a full-stack
+                    development program. I was later accepted into Fair Chance Futures’ Applied AI
+                    Solutions Engineering program, delivered in partnership with Columbia University.
+                    Since then, I’ve worked with a team on an AI study tool, built sports analytics
+                    dashboards, and contributed to CesiumJS.
+                </p>
+                <p className="hero-description">
+                    I’m looking for my first role in tech and open to collaborations or conversations about AI, data, and sports.
+                </p>
+                <div className="hero-actions">
+                    <a className="site-button site-button-primary" href="#projects">View projects <span aria-hidden="true">↓</span></a>
+                    <a className="site-button" href={`${import.meta.env.BASE_URL}Andrea%20Churchwell_FCF_Resume.pdf`} download>Download résumé</a>
                 </div>
-
             </div>
-            <div className="hero-image botanical-wallpaper" aria-hidden="true">
-
-                <img
-                    src={botanicalWallpaper}
-                    alt=""
-                    fetchPriority="high"
-                    className="botanical-print"
-                />
-                <div className="hero-art-note"><span>A little curiosity goes a long way.</span><p>Always learning.<br />Always creating.</p><span>Andrea Churchwell · Selected work</span></div>
-
-            </div>
-
         </section>
     );
 }

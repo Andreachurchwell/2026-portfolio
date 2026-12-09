@@ -1,252 +1,176 @@
 import "./Projects.css";
+import halftimeCover from "../../assets/projects/halftime.webp";
+import halftime from "../../assets/projects/halftime-builder.webp";
+import october from "../../assets/projects/october.webp";
+import ourDoor from "../../assets/projects/our-door.webp";
+import bracket from "../../assets/projects/bracket.webp";
+import weather from "../../assets/projects/volunteer-weather.webp";
+import catwalk from "../../assets/projects/catwalk.webp";
+import okcCourt from "../../assets/projects/okc-shot-prediction.webp";
 
-const stack = {
-    october: ["Python", "Streamlit", "pandas", "NumPy", "Statcast", "MLB Stats API"],
-    ourDoor: ["React", "FastAPI", "ChromaDB", "OpenAI", "SQLite"],
-    bracket: ["Python", "Pandas", "Streamlit", "Feature Engineering", "Monte Carlo Simulation"],
-    cesium: ["JavaScript", "Git", "Testing", "Open Source"],
-    weather: ["Python", "Tkinter", "OpenWeather API", "SQLite", "Matplotlib", "Scikit-learn"],
-    nba: ["Python", "Pandas", "Plotly", "Logistic Regression", "Data Visualization"],
-    cat: ["Python", "OpenCV", "YOLO", "Computer Vision"],
-};
+const featured = [
+    {
+        id: "halftime-blueprint",
+        title: "The Halftime Blueprint",
+        category: "Music data",
+        description: "I used Jay-Z’s concert setlists to rank songs for a possible halftime show and explore recorded mixes and guest appearances. The site explains the rankings and lets visitors build their own set.",
+        cover: { src: halftimeCover, alt: "The Halftime Blueprint home screen with SoFi Stadium at night" },
+        image: { src: halftime, alt: "My Halftime Set builder with panels for arranging a set and browsing songs and mixes" },
+        technologies: ["Python", "pandas", "React"],
+        links: [["Open live project", "https://superbowl-project-2026.vercel.app/"]],
+    },
+    {
+        id: "october-shift",
+        title: "October Shift",
+        category: "Baseball analytics",
+        description: "I built a dashboard that compares all 30 MLB teams by offense, pitching, and recent form. It includes team profiles and a preserved 2026 regular-season snapshot.",
+        image: { src: october, alt: "October Shift dashboard comparing MLB postseason contenders" },
+        technologies: ["Python", "Streamlit", "Statcast"],
+        links: [
+            ["View dashboard", "https://october-shift.streamlit.app/"],
+            ["Source code", "https://github.com/Andreachurchwell/2026-mlb-prediction"],
+        ],
+    },
+    {
+        id: "our-door",
+        title: "Our Door",
+        category: "AI learning platform",
+        description: "My team built a study tool that offers hints, curriculum references, and next steps. Instructors get anonymous insights into where students are getting stuck.",
+        image: { src: ourDoor, alt: "Our Door student chat with sample questions and controls for hints, references, and next steps" },
+        technologies: ["React", "FastAPI", "ChromaDB", "OpenAI"],
+        links: [
+            ["Open app", "https://ourdoor.sampom.me"],
+            ["Source code", "https://github.com/SamPomeroy/our-door"],
+        ],
+    },
+    {
+        id: "bracket-breakdown",
+        title: "Andrea’s Bracket Breakdown",
+        category: "March Madness simulator",
+        description: "I used feature engineering and logistic regression to estimate matchup probabilities, then ran 1,000 Monte Carlo simulations of the NCAA tournament to explore upsets and bracket outcomes.",
+        image: { src: bracket, alt: "Andrea’s Bracket Breakdown simulator interface" },
+        technologies: ["Python", "Streamlit", "Monte Carlo simulation"],
+        links: [
+            ["Try the simulator", "https://march-madness-bracket-simulator-aagsrgemhfrs8ibkjjqcme.streamlit.app/"],
+            ["Source code", "https://github.com/Andreachurchwell/march-madness-bracket-simulator"],
+        ],
+    },
+];
 
-function StackList({ items }) {
+const additional = [
+    {
+        id: "nba-fatigue",
+        title: "NBA Fatigue Study",
+        category: "Sports data analysis",
+        description: "I compared Oklahoma City’s rate of playing four games in six days with the NBA average from 2014–15 through 2023–24, normalized to 82 games. I also compared back-to-backs and discussed how travel can add to a crowded schedule.",
+        image: { src: `${import.meta.env.BASE_URL}nba-fatigue-chart.png.png`, alt: "Four-games-in-six-days stretches by season, comparing Oklahoma City and the NBA average from 2014 to 2023" },
+        status: "Private repository.",
+        technologies: ["Python", "pandas", "Matplotlib"],
+    },
+    {
+        id: "okc-shot-prediction",
+        title: "OKC Shot Prediction",
+        category: "Analyst take-home",
+        description: "For a separate take-home project, I used provided player-tracking data to estimate the probability that a basketball shot would go in.",
+        image: { src: okcCourt, alt: "Basketball half-court map showing where the model overpredicted or underpredicted shot makes" },
+        status: "Private repository.",
+        technologies: ["Python"],
+        links: [["View project write-up", `${import.meta.env.BASE_URL}OKC-Shot-Prediction-Writeup.pdf`]],
+    },
+    {
+        id: "volunteer-weather",
+        title: "Volunteer Weather",
+        category: "Desktop dashboard",
+        description: "I built a weather dashboard with forecasts, radar animations, and a hometown temperature model. I was selected to present the interface at graduation.",
+        image: { src: weather, alt: "Volunteer Weather desktop dashboard" },
+        technologies: ["Python", "Tkinter", "OpenWeather API"],
+        links: [["Source code", "https://github.com/Andreachurchwell/TPS_Capstone2025"]],
+    },
+    {
+        id: "catwalk-detection",
+        title: "Catwalk Detection",
+        category: "Computer vision",
+        description: "I used a webcam and a YOLO model to detect cats in real time and lock a Windows computer when a cat appears.",
+        image: { src: catwalk, alt: "Catwalk Detection output with a detection box around a cat" },
+        technologies: ["Python", "OpenCV", "YOLO"],
+        links: [["Source code", "https://github.com/Andreachurchwell/camera-face-detection"]],
+    },
+];
+
+function ProjectLink({ label, href, primary = false }) {
     return (
-        <ul className="project-stack" aria-label="Technology stack">
-            {items.map((item) => (
-                <li key={item}>{item}</li>
-            ))}
-        </ul>
+        <a className={primary ? "project-link project-link-primary" : "project-link"} href={href} target="_blank" rel="noreferrer">
+            {label} <span aria-hidden="true">↗</span>
+        </a>
+    );
+}
+
+function ProjectCard({ project }) {
+    const { id, title, category, description, cover, image, status, technologies, links } = project;
+    const images = [cover, image].filter(Boolean);
+
+    return (
+        <article className={cover ? "project-card project-card-wide" : "project-card"} id={id} aria-labelledby={`${id}-title`}>
+            <div className="project-copy">
+                <p className="project-category">{category}</p>
+                <h3 id={`${id}-title`}>{title}</h3>
+                <p className="project-description">{description}</p>
+                {status && <p className="project-status">{status}</p>}
+                <ul className="project-stack" aria-label="Technologies">
+                    {technologies.map((technology) => <li key={technology}>{technology}</li>)}
+                </ul>
+                {links && (
+                    <div className="project-links">
+                        {links.map(([label, href], index) => (
+                            <ProjectLink key={href} label={label} href={href} primary={links.length > 1 && index === 0} />
+                        ))}
+                    </div>
+                )}
+            </div>
+            {images.length > 0 && (
+                <div className="project-media">
+                    {images.map(({ src, alt }) => (
+                        <div className="project-image" key={src}>
+                            <img src={src} alt={alt} loading="lazy" decoding="async" />
+                        </div>
+                    ))}
+                </div>
+            )}
+        </article>
     );
 }
 
 function Projects() {
     return (
-        <section className="projects" id="projects">
-
-            <div className="projects-heading">
-                <p className="section-label">
-                    Featured Work
-                </p>
-
-                <h2>
-                    Built with curiosity. Designed with purpose.
-                </h2>
-                <p className="projects-intro">From learning with AI to finding patterns in sports data — a few things I’ve brought to life.</p>
+        <section className="projects" id="projects" aria-labelledby="projects-title">
+            <h2 id="projects-title">Featured projects</h2>
+            <div className="project-grid project-grid-featured">
+                {featured.map((project) => <ProjectCard key={project.id} project={project} />)}
             </div>
 
-            <article className="project-feature">
-                <div className="project-feature-copy">
-                    <p className="project-kicker">Featured Project</p>
-
-                    <h3>Our Door</h3>
-
-                    <p className="project-subtitle">
-                        AI Learning Platform
-                    </p>
-
-                    <p className="project-description">
-                        A private learning space designed to help students learn with AI rather
-                        than simply receive answers. Students can choose between hints,
-                        curriculum references, and next steps while instructors gain anonymous
-                        insight into common struggles.
-                    </p>
-
-                    <div className="project-context" aria-label="Project context">
-                        
-                        <span>Built with Team Three's Company</span>
-                        <span>Educational guardrails to encourage learning</span>
-                        <span>Anonymous instructor insights</span>
-                    </div>
-
-                    <StackList items={stack.ourDoor} />
-
-                    <div className="project-links">
-                        <a href="https://ourdoor.sampom.me" target="_blank" rel="noreferrer" className="romantic-link label-button is-pink">
-                            Explore Our Door ↗
-                        </a>
-                        <a href="https://github.com/SamPomeroy/our-door" target="_blank" rel="noreferrer" className="romantic-link label-button is-sage">
-                            GitHub Repository
-                        </a>
-                    </div>
+            <section className="open-source" id="open-source" aria-labelledby="open-source-title">
+                <div>
+                    <h2 id="open-source-title">Open source</h2>
+                    <p>I contributed to CesiumJS through FCF and worked with maintainers on two issues in the 3D mapping engine.</p>
                 </div>
-
-                <div className="project-feature-art" aria-hidden="true">
-                    <div className="chapter-card">
-                        <p>01</p>
-                        <h4>Learn with AI, not from it.</h4>
-                    </div>
+                <div className="contributions">
+                    <article>
+                        <h3>glTF texture loading</h3>
+                        <p>I traced invalid sampler wrap modes and worked with maintainers on a fallback for texture loading.</p>
+                        <ProjectLink label="Merged PR #13562" href="https://github.com/CesiumGS/cesium/pull/13562" />
+                    </article>
+                    <article>
+                        <h3>Google Maps attribution</h3>
+                        <p>I compared attribution across zoom levels and traced the repeated credits to overlapping provider responses.</p>
+                        <ProjectLink label="Investigation #12944" href="https://github.com/CesiumGS/cesium/issues/12944" />
+                    </article>
                 </div>
-            </article>
+            </section>
 
-            <article className="project-feature october-feature" aria-labelledby="october-title">
-                <div className="project-feature-copy">
-                    <p className="project-kicker">Featured Project · 02</p>
-                    <h3 id="october-title">October Shift</h3>
-                    <p className="project-subtitle">Which MLB teams are built best for October?</p>
-                    <p className="project-description">
-                        Built an interactive analytics dashboard that compares all 30 MLB teams
-                        through their offense, projected rotations, bullpens, recent form, and
-                        quality-adjusted results. Team profiles and ranking history put each
-                        contender’s strengths and weaknesses in context.
-                    </p>
-                    <p className="project-description">
-                        When pitching features didn’t consistently improve a simpler prediction
-                        baseline, I reframed the project around a question the data could answer
-                        more honestly: how do teams compare entering October?
-                    </p>
-                    <div className="project-context" aria-label="October Shift engineering highlights">
-                        <span>15-step data pipeline</span>
-                        <span>Frozen, reproducible season baseline</span>
-                        <span>Relative ratings, not championship odds</span>
-                    </div>
-                    <StackList items={stack.october} />
-                    <div className="project-links">
-                        <a href="https://october-shift.streamlit.app/" target="_blank" rel="noreferrer" className="romantic-link label-button is-pink">Explore the dashboard ↗</a>
-                        <a href="https://github.com/Andreachurchwell/2026-mlb-prediction" target="_blank" rel="noreferrer" className="romantic-link label-button is-sage">GitHub Repository</a>
-                    </div>
-                </div>
-                <aside className="october-overview" aria-label="October Shift at a glance">
-                    <p className="section-label">Baseball, beyond the standings</p>
-                    <p className="october-stat"><strong>30</strong><span>teams. One comparative view.</span></p>
-                    <ul>
-                        <li><span>01</span> Offense &amp; recent momentum</li>
-                        <li><span>02</span> Rotation strength &amp; depth</li>
-                        <li><span>03</span> Bullpen quality &amp; reliability</li>
-                        <li><span>04</span> Results with opponent context</li>
-                    </ul>
-                    <p className="october-baseline">2026 regular-season baseline<br /><strong>Preserved through September 27</strong></p>
-                </aside>
-            </article>
-
-            <div className="project-spread">
-                <article className="project-story bracket-story">
-                    <p className="project-number">03</p>
-                    <h3>Andrea's Bracket Breakdown</h3>
-                    <p className="project-subtitle">March Madness Simulator</p>
-                    <p className="project-description">
-                        Built an interactive NCAA tournament simulator using feature engineering
-                        and Monte Carlo methods to explore bracket outcomes and probabilities.
-                    </p>
-                    <StackList items={stack.bracket} />
-                    <div className="project-links">
-                        <a
-                            href="https://march-madness-bracket-simulator-aagsrgemhfrs8ibkjjqcme.streamlit.app/"
-                            target="_blank"
-                            rel="noreferrer"
-                            className="romantic-link label-button is-pink"
-                        >
-                            Try the simulator ↗
-                        </a>
-                        <a
-                            href="https://github.com/Andreachurchwell/march-madness-bracket-simulator"
-                            target="_blank"
-                            rel="noreferrer"
-                            className="romantic-link label-button is-sage"
-                        >
-                            GitHub Repository
-                        </a>
-                    </div>
-                </article>
-
-                <article className="project-story cesium-story" id="open-source">
-                    <p className="project-number">04</p>
-                    <h3>CesiumJS Open Source</h3>
-                    <p className="project-subtitle">One merged fix. One in-depth investigation.</p>
-                    <p className="project-description">
-                        Contributed to CesiumJS through FCF, collaborating with maintainers
-                        on two issues in its 3D geospatial engine.
-                    </p>
-                    <div className="contribution-detail">
-                        <h4>Resilient glTF texture loading</h4>
-                        <p>
-                            Traced invalid sampler wrap modes through the texture-loading code
-                            and clarified fallback behavior with maintainers. The resulting fix
-                            was merged in PR #13562, closing issue #12781.
-                        </p>
-                        <a className="romantic-link label-button is-sage contribution-link" href="https://github.com/CesiumGS/cesium/pull/13562" target="_blank" rel="noreferrer">Merged fix · PR #13562 ↗</a>
-                    </div>
-                    <div className="contribution-detail">
-                        <h4>Google Maps attribution investigation</h4>
-                        <p>
-                            Added runtime logging and compared attribution responses across
-                            zoom levels to investigate repeated map credits. Traced the overlap
-                            to distinct provider responses rather than duplicate credit IDs,
-                            helping maintainers clarify why a simple deduplication fix would
-                            discard required attribution.
-                        </p>
-                        <a className="romantic-link label-button is-sage contribution-link" href="https://github.com/CesiumGS/cesium/issues/12944" target="_blank" rel="noreferrer">Investigation · Issue #12944 ↗</a>
-                    </div>
-                    <StackList items={stack.cesium} />
-                </article>
+            <h2>More projects</h2>
+            <div className="project-grid project-grid-additional">
+                {additional.map((project) => <ProjectCard key={project.id} project={project} />)}
             </div>
-
-            <div className="project-notes">
-                <article className="project-note">
-                    <p className="project-number">05</p>
-                    <h3>Volunteer Weather</h3>
-                    <p className="project-subtitle">Weather Analytics Dashboard</p>
-                    <p>
-                        Built a Python and Tkinter weather dashboard featuring forecasts, radar
-                        animations, map overlays, and interactive visualizations.
-                    </p>
-                    <p>
-                        Developed a hometown temperature prediction model using linear regression
-                        and collaborated on a team feature comparing weather patterns across
-                        hometowns nationwide. Selected to present the GUI at graduation.
-                    </p>
-                    <StackList items={stack.weather} />
-                    <div className="project-links compact-links">
-                        <a
-                            href="https://github.com/Andreachurchwell/TPS_Capstone2025"
-                            target="_blank"
-                            rel="noreferrer"
-                            className="romantic-link label-button is-sage"
-                        >
-                            GitHub Repository
-                        </a>
-                    </div>
-                </article>
-
-                <article className="project-note">
-                    <p className="project-number">06</p>
-                    <h3>NBA Fatigue Study</h3>
-                    <p className="project-subtitle">Sports Data Analysis</p>
-                    <p>
-                        Analyzed NBA scheduling data from 2019-2024 to investigate how
-                        back-to-backs, four-in-six stretches, and travel mileage influence team
-                        performance.
-                    </p>
-                    <p>
-                        Built a logistic regression model and created interactive visualizations
-                        to uncover scheduling trends and differences across teams.
-                    </p>
-                    <StackList items={stack.nba} />
-                </article>
-
-                <article className="project-note">
-                    <p className="project-number">07</p>
-                    <h3>Catwalk Detection</h3>
-                    <p className="project-subtitle">Computer Vision Project</p>
-                    <p>
-                        Created a real-time cat detection application using OpenCV and YOLO that
-                        processes webcam input and automatically locks a Windows computer when a
-                        cat is detected.
-                    </p>
-                    <StackList items={stack.cat} />
-                    <div className="project-links compact-links">
-                        <a
-                            href="https://github.com/Andreachurchwell/camera-face-detection"
-                            target="_blank"
-                            rel="noreferrer"
-                            className="romantic-link label-button is-sage"
-                        >
-                            GitHub Repository
-                        </a>
-                    </div>
-                </article>
-            </div>
-
         </section>
     );
 }

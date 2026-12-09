@@ -1,18 +1,12 @@
 :root {
-
-  /* Colors */
-  --cream: #F7F4EF;
-  --charcoal: #3D3B3C;
-
-  --rose: #D8A7B1;
-  --sage: #A8B8A0;
-  --terracotta: #C47B5C;
-  --lavender: #D9D0E8;
-
-  /* Fonts */
-  --heading-font: "Cormorant Garamond", serif;
-  --body-font: "Manrope", sans-serif;
-
-  /* Width */
-  --max-width: 1200px;
+    --cream: #f7f3ed;
+    --paper: #fffdf9;
+    --charcoal: #302b28;
+    --forest: #29392f;
+    --muted: #5c5550;
+    --line: #ded5ca;
+    --terracotta: #814c3f;
+    --heading-font: "Cormorant Garamond", Georgia, serif;
+    --body-font: "Manrope", "Segoe UI", sans-serif;
+    --max-width: 1200px;
 }

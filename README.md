@@ -1,12 +1,20 @@
 # Andrea Churchwell · Portfolio
 
-Thoughtful software. A human perspective.
+I love using AI to build—and if sports are involved, even better.
 
-My personal portfolio brings together work in software, AI, sports analytics, and open source. With a background in healthcare, I’m interested in building tools that help people learn, explore, and make sense of information.
+I spent 15 years in dental care before getting my start in tech through a full-stack development program. I was later accepted into Fair Chance Futures’ Applied AI Solutions Engineering program, delivered in partnership with Columbia University. Since then, I’ve worked with a team on an AI study tool, built sports analytics dashboards, and contributed to CesiumJS.
 
-Built with React and Vite, the site pairs a botanical design with project summaries, live demos, source code, and a downloadable résumé.
+I’m looking for my first role in tech and open to collaborations or conversations about AI, data, and sports.
 
 ## Selected work
+
+### The Halftime Blueprint — Setlist analysis and interactive builder
+
+An independent project that uses Jay-Z concert setlists to explore possible halftime songs, mixes, and guests. The dashboard shows how the rankings were calculated and includes an interactive set builder.
+
+**Technologies:** Python, pandas, React, Vite
+
+[Live project](https://superbowl-project-2026.vercel.app/)
 
 ### Our Door — AI learning platform
 
@@ -51,9 +59,15 @@ A Python desktop dashboard with forecasts, radar animations, map overlays, and d
 
 ### NBA Fatigue Study — Sports data analysis
 
-An analysis of NBA scheduling data from 2019–2024, exploring how back-to-back games, four-in-six stretches, and travel mileage relate to team performance. Combines logistic regression with interactive visualizations to examine differences across teams.
+An analysis of four-games-in-six-days stretches across NBA schedules from 2014–15 through 2023–24. The chart compares Oklahoma City with the league average per 82 games. The study also compares back-to-backs and discusses travel as context for dense schedules. The repository is private.
 
-**Technologies:** Python, pandas, Plotly, logistic regression
+**Technologies:** Python, pandas, Matplotlib
+
+### OKC Shot Prediction
+
+A separate analyst take-home that used provided player-tracking data to estimate shot-make probabilities. The repository is private.
+
+[View project write-up](public/OKC-Shot-Prediction-Writeup.pdf)
 
 ### Catwalk Detection — Computer vision
 
@@ -66,16 +80,15 @@ A real-time cat detection application that processes webcam input and locks a Wi
 ## Portfolio features
 
 - Responsive layouts for desktop and smaller screens
-- Botanical artwork, soft colors, and editorial typography
-- Project demos, repository links, and résumé download
+- Warm colors, botanical accents, and real project screenshots
+- Project demos, public repository links, and résumé download
 - Keyboard focus indicators and a skip-to-content link
 - Reduced-motion support
-- A decorative mouse ribbon on desktop with a fine pointer; disabled on touchscreens and when reduced motion is requested
 - Compressed WebP artwork
 
 ## Built with
 
-React · Vite · JavaScript · CSS · Framer Motion · React Icons · ESLint
+React · Vite · JavaScript · CSS · React Icons · ESLint
 
 ## Run locally
 
@@ -104,7 +117,7 @@ The production build is generated in `dist/`. The preview command serves that bu
 public/                 Résumé and public assets
 src/
   assets/               Images and botanical artwork
-  components/           Navigation, hero, projects, contact, and mouse ribbon
+  components/           Navigation, hero, projects, and contact
   styles/               Shared styles and design variables
   App.jsx               Page composition
   main.jsx              React entry point
