@@ -13,7 +13,7 @@ function Hero() {
                 </p>
                 <div className="hero-actions">
                     <a className="site-button site-button-primary" href="#projects">View projects <span aria-hidden="true">↓</span></a>
-                    <a className="site-button" href={`${import.meta.env.BASE_URL}Andrea%20Churchwell_FCF_Resume.pdf`} download>Download résumé</a>
+                    <a className="site-button" href="/Andrea_Churchwell_Resume.pdf" download>Download résumé</a>
                 </div>
             </div>
         </section>
