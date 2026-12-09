@@ -2,7 +2,7 @@ import "./Hero.css";
 
 function Hero() {
     return (
-        <section className="hero" id="about" aria-labelledby="hero-title">
+        <section className="hero" id="about" aria-labelledby="hero-title" tabIndex={-1}>
             <div className="hero-copy">
                 <h1 id="hero-title">Andrea Churchwell</h1>
                 <p className="hero-intro">I love using AI to build—and if sports are involved, even better.</p>
