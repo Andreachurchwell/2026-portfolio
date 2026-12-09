@@ -1,12 +1,14 @@
 # Andrea Churchwell · Portfolio
 
+[View the live portfolio](https://2026-portfolio-ruby.vercel.app/)
+
 I love using AI to build—and if sports are involved, even better.
 
 I spent 15 years in dental care before getting my start in tech through a full-stack development program. I was later accepted into Fair Chance Futures’ Applied AI Solutions Engineering program, delivered in partnership with Columbia University. Since then, I’ve worked with a team on an AI study tool, built sports analytics dashboards, and contributed to CesiumJS.
 
 I’m looking for my first role in tech and open to collaborations or conversations about AI, data, and sports.
 
-## Selected work
+## Featured projects
 
 ### The Halftime Blueprint — Setlist analysis and interactive builder
 
@@ -16,6 +18,14 @@ An independent project that uses Jay-Z concert setlists to explore possible half
 
 [Live project](https://superbowl-project-2026.vercel.app/)
 
+### October Shift — MLB contender analytics
+
+An interactive dashboard comparing all 30 MLB teams by offense, pitching, and recent form. It includes team profiles and a preserved 2026 regular-season snapshot.
+
+**Technologies:** Python, Streamlit, pandas, NumPy, pybaseball, Statcast, MLB Stats API
+
+[Live dashboard](https://october-shift.streamlit.app/) · [Repository](https://github.com/Andreachurchwell/2026-mlb-prediction)
+
 ### Our Door — AI learning platform
 
 A team-built learning platform that helps students work through questions with hints, curriculum references, and next steps. Instructors receive anonymous insight into common learning challenges.
@@ -24,38 +34,22 @@ A team-built learning platform that helps students work through questions with h
 
 [Live app](https://ourdoor.sampom.me) · [Repository](https://github.com/SamPomeroy/our-door)
 
-### October Shift — MLB contender analytics
-
-An interactive dashboard comparing all 30 MLB teams through offensive momentum, projected rotations, bullpen performance, recent form, and quality-adjusted results. A 15-step data pipeline supports team profiles, ranking history, and a preserved 2026 regular-season baseline.
-
-The project evolved from single-game prediction experiments into a more focused comparison of postseason team profiles. Its score is a relative contender rating, not a championship probability.
-
-**Technologies:** Python, Streamlit, pandas, NumPy, pybaseball, Statcast, MLB Stats API
-
-[Live dashboard](https://october-shift.streamlit.app/) · [Repository](https://github.com/Andreachurchwell/2026-mlb-prediction)
-
 ### Andrea’s Bracket Breakdown — March Madness simulator
 
-An interactive NCAA tournament simulator using feature engineering and Monte Carlo methods to explore bracket outcomes, matchup probabilities, and potential upsets.
+I used feature engineering and logistic regression to estimate matchup probabilities, then ran 1,000 Monte Carlo simulations of the NCAA tournament to explore upsets and bracket outcomes.
 
 **Technologies:** Python, pandas, Streamlit, Monte Carlo simulation
 
 [Live app](https://march-madness-bracket-simulator-aagsrgemhfrs8ibkjjqcme.streamlit.app/) · [Repository](https://github.com/Andreachurchwell/march-madness-bracket-simulator)
 
-### CesiumJS — Open-source contributions
+## Open source
 
-Two contributions through FCF to CesiumJS, an open-source engine for 3D geospatial applications:
+I worked with CesiumJS maintainers through Fair Chance Futures on two issues in the 3D mapping engine.
 
-- **Merged fix: invalid glTF sampler wrap modes.** Traced texture-loading behavior and worked with maintainers to clarify the expected fallback. [PR #13562](https://github.com/CesiumGS/cesium/pull/13562) resolved [issue #12781](https://github.com/CesiumGS/cesium/issues/12781).
-- **Investigation: repeated map attribution.** Added runtime logging and compared Google Maps attribution across zoom levels. Helped establish that overlapping provider responses, rather than duplicate credit IDs, explained the repeated content. This was an investigation with maintainers, without a merged code change. [Issue #12944](https://github.com/CesiumGS/cesium/issues/12944).
+- **glTF texture loading.** I traced invalid sampler wrap modes and worked with maintainers on fallback behavior. [Merged PR #13562](https://github.com/CesiumGS/cesium/pull/13562)
+- **Google Maps attribution.** I compared attribution across zoom levels and traced the repeated credits to overlapping provider responses. [Investigation #12944](https://github.com/CesiumGS/cesium/issues/12944)
 
-### Volunteer Weather — Weather analytics dashboard
-
-A Python desktop dashboard with forecasts, radar animations, map overlays, and data visualizations. Includes a hometown temperature prediction model and a team feature comparing weather patterns across hometowns. Selected to present the GUI at graduation.
-
-**Technologies:** Python, Tkinter, OpenWeather API, SQLite, Matplotlib, scikit-learn
-
-[Repository](https://github.com/Andreachurchwell/TPS_Capstone2025)
+## More projects
 
 ### NBA Fatigue Study — Sports data analysis
 
@@ -69,6 +63,14 @@ A separate analyst take-home that used provided player-tracking data to estimate
 
 [View project write-up](public/OKC-Shot-Prediction-Writeup.pdf)
 
+### Volunteer Weather — Weather analytics dashboard
+
+A Python desktop dashboard with forecasts, radar animations, and a hometown temperature model. I was selected to present the interface at graduation.
+
+**Technologies:** Python, Tkinter, OpenWeather API, SQLite, Matplotlib, scikit-learn
+
+[Repository](https://github.com/Andreachurchwell/TPS_Capstone2025)
+
 ### Catwalk Detection — Computer vision
 
 A real-time cat detection application that processes webcam input and locks a Windows computer when a cat is detected.
@@ -80,11 +82,10 @@ A real-time cat detection application that processes webcam input and locks a Wi
 ## Portfolio features
 
 - Responsive layouts for desktop and smaller screens
-- Warm colors, botanical accents, and real project screenshots
+- Warm colors, botanical accents, project screenshots, and charts
 - Project demos, public repository links, and résumé download
 - Keyboard focus indicators and a skip-to-content link
-- Reduced-motion support
-- Compressed WebP artwork
+- Page navigation respects reduced-motion preferences
 
 ## Built with
 
@@ -92,14 +93,14 @@ React · Vite · JavaScript · CSS · React Icons · ESLint
 
 ## Run locally
 
-Install Node.js and npm, then run these commands from the project folder:
+Use Node.js 24 with npm. Run these commands from the repository root, where `package.json` is located.
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Open the local URL printed in the terminal. Keep the terminal running while using the site, and press **Ctrl+C** to stop the server.
+Open the URL printed in the terminal, usually `http://localhost:5173/`. Press **Ctrl+C** to stop the server.
 
 ## Build and check
 
@@ -114,7 +115,7 @@ The production build is generated in `dist/`. The preview command serves that bu
 ## Project structure
 
 ```text
-public/                 Résumé and public assets
+public/                 Résumé, OKC write-up, NBA fatigue chart, and site assets
 src/
   assets/               Images and botanical artwork
   components/           Navigation, hero, projects, and contact

@@ -12,8 +12,8 @@ const featured = [
     {
         id: "halftime-blueprint",
         title: "The Halftime Blueprint",
-        category: "Music data",
-        description: "I used Jay-Z’s concert setlists to rank songs for a possible halftime show and explore recorded mixes and guest appearances. The site explains the rankings and lets visitors build their own set.",
+        category: "Latest project",
+        description: "An independent project exploring what Jay-Z might perform at the upcoming Super Bowl halftime show. I used his concert setlists to rank possible songs and explore recorded mixes and guest appearances. Visitors can see how the rankings work and build their own set.",
         cover: { src: halftimeCover, alt: "The Halftime Blueprint home screen with SoFi Stadium at night" },
         image: { src: halftime, alt: "My Halftime Set builder with panels for arranging a set and browsing songs and mixes" },
         technologies: ["Python", "pandas", "React"],

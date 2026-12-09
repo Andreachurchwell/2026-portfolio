@@ -4,7 +4,10 @@ import "./Contact.css";
 function Contact() {
     return (
         <section className="contact" id="contact" aria-labelledby="contact-title">
-            <h2 id="contact-title">Contact</h2>
+            <div className="contact-copy">
+                <h2 id="contact-title">Contact</h2>
+                <p>I’m looking for my first role in tech and open to collaborations or chats about AI, data, and sports.</p>
+            </div>
             <div className="contact-links">
                 <a className="site-button site-button-primary" href="https://www.linkedin.com/in/andrea-churchwell-669443321/" target="_blank" rel="noreferrer">
                     <FaLinkedinIn aria-hidden="true" /> LinkedIn

@@ -7,14 +7,9 @@ function Hero() {
                 <h1 id="hero-title">Andrea Churchwell</h1>
                 <p className="hero-intro">I love using AI to build—and if sports are involved, even better.</p>
                 <p className="hero-description">
-                    I spent 15 years in dental care before getting my start in tech through a full-stack
-                    development program. I was later accepted into Fair Chance Futures’ Applied AI
-                    Solutions Engineering program, delivered in partnership with Columbia University.
-                    Since then, I’ve worked with a team on an AI study tool, built sports analytics
-                    dashboards, and contributed to CesiumJS.
-                </p>
-                <p className="hero-description">
-                    I’m looking for my first role in tech and open to collaborations or conversations about AI, data, and sports.
+                    After 15 years in dental care, I started in tech through a full-stack development
+                    program. I was later accepted into Fair Chance Futures’ Applied AI Solutions
+                    Engineering program, delivered in partnership with Columbia University.
                 </p>
                 <div className="hero-actions">
                     <a className="site-button site-button-primary" href="#projects">View projects <span aria-hidden="true">↓</span></a>
